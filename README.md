@@ -1,9 +1,12 @@
-# Kasanie design preview
+# Касание · дизайн-демо
 
-Animated hero, mobile layout and direct contact interactions. This is a design preview, not the complete production website. Watsu and trainer education are currently brief dialogs; full landing pages are pending. Schedule and prices link to the existing center website.
+Статический сайт для согласования первого экрана. Ссылки на Ватсу, обучение,
+контакты, чат и расписание открывают отдельные страницы в разработке.
+Реальные записи, ListokCRM и отправка сообщений в этом демо не подключены.
 
-Local preview: python3 -m http.server 8765
+Предпросмотр из этой папки через `python3 -m http.server 8765`.
 
-The hero photograph is an ImageGen composite based on the supplied center photo. People remain static; water is animated separately.
-
-Manrope font: SIL Open Font License, bundled in assets. GSAP: https://gsap.com/standard-license/
+На главной движение воды рисует WebGL. Если контекст недоступен,
+включается Canvas 2D. Движение можно остановить внизу страницы.
+Фон подготовлен на основе исходного фото центра. Для карточек используются
+фотографии центра. Шрифт Manrope распространяется по SIL Open Font License.

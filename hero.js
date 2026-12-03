@@ -1,37 +1,116 @@
 (() => {
-  const canvas = document.querySelector('#hero-water');
-  const image = document.querySelector('#hero-source');
-  const water = window.KasanieWater.create(canvas, image, {duration:8,positionX:()=>document.body.classList.contains('site-mode')&&innerWidth<=760?.83:.5});
-  const motionState = {time:0};
-  const tl = gsap.timeline({paused:true});
-  tl.to(motionState, {time:8,duration:8,ease:'none',onUpdate:()=>water.draw(motionState.time)},0);
-  window.__timelines = window.__timelines || {};
-  window.__timelines['kasanie-water'] = tl;
-  water.ready.then(()=>{water.draw(motionState.time);canvas.dataset.ready='true';}).catch(()=>{canvas.hidden=true;});
-  window.addEventListener('hf-seek',e=>{const t=e.detail?.time||0;water.draw(t);});
-  if(!document.body.classList.contains('site-mode')) return;
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  const control = document.querySelector('#motion-control');
+  const menu = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('#main-nav');
+  let paused = preference.matches;
 
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = reduced.matches;
-  const motionButton=document.querySelector('#motion-control');
-  const updateMotion=()=>{motionButton.textContent=paused?'Включить анимацию':'Остановить анимацию';motionButton.setAttribute('aria-pressed',String(paused));};
-  gsap.ticker.add((t,delta)=>{if(!paused&&!document.hidden) { motionState.time=(motionState.time+Math.min(delta,60)*.001)%8;water.draw(motionState.time);canvas.dataset.phase=motionState.time.toFixed(2); }});
-  gsap.ticker.fps(30);
-  motionButton.addEventListener('click',()=>{paused=!paused;updateMotion();});
-  reduced.addEventListener('change',e=>{paused=e.matches;updateMotion();});updateMotion();
-  if(!reduced.matches){gsap.fromTo('.hero-title>span',{y:28,opacity:0},{y:0,opacity:1,duration:.8,stagger:.09,ease:'power3.out'});gsap.fromTo('.hero-description,.hero-actions',{y:14,opacity:0},{y:0,opacity:1,duration:.7,stagger:.09,delay:.3,ease:'power2.out'});}
-  const menuButton=document.querySelector('.menu-toggle'), menu=document.querySelector('.mobile-menu');
-  const closeMenu=()=>{menu.hidden=true;menuButton.setAttribute('aria-expanded','false');};
-  menuButton.addEventListener('click',()=>{const open=menu.hidden;menu.hidden=!open;menuButton.setAttribute('aria-expanded',String(open));});
-  const show=dialog=>{closeMenu();dialog.showModal();document.body.classList.add('dialog-open');};
-  document.querySelectorAll('dialog').forEach(d=>{d.querySelector('.close-dialog').addEventListener('click',()=>d.close());d.addEventListener('close',()=>document.body.classList.remove('dialog-open'));d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});});
-  document.querySelectorAll('[data-contacts]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();show(document.querySelector('#contact-dialog'));}));
-  document.querySelectorAll('[data-book]').forEach(el=>el.addEventListener('click',()=>show(document.querySelector('#booking'))));
-  let choice='Помогите выбрать';
-  const updateBooking=()=>{const branch=document.querySelector('[name=branch]:checked').value;document.querySelector('#selection').textContent=choice+' · '+(branch==='1'?'Щербака, 1к4':'Блюхера, 19');document.querySelector('#booking-link').href='https://t.me/kasanie_yalta'+branch;document.querySelectorAll('[data-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.choice===choice)));};
-  document.querySelectorAll('[data-choice]').forEach(b=>b.addEventListener('click',()=>{choice=b.dataset.choice;updateBooking();}));
-  document.querySelectorAll('[name=branch]').forEach(b=>b.addEventListener('change',updateBooking));updateBooking();
-  const directions={watsu:{title:'Ватсу в Ялте',description:'Индивидуальный сеанс в тёплой воде. Специалист поддерживает тело и сопровождает плавные движения. Расскажем, как проходит практика и как подготовиться.',cta:'Узнать о сеансе'},training:{title:'Обучение тренеров',description:'Программы и методические материалы Марии Седуниной для специалистов, работающих с детьми в воде. Уточните содержание программы, формат и условия участия.',cta:'Получить программу'}};
-  document.querySelectorAll('[data-direction]').forEach(el=>el.addEventListener('click',e=>{const key=el.dataset.direction;closeMenu();if(key==='center'){e.preventDefault();document.querySelector('#center').scrollIntoView({behavior:reduced.matches?'auto':'smooth'});return;}e.preventDefault();const d=directions[key];document.querySelector('#direction-title').textContent=d.title;document.querySelector('#direction-description').textContent=d.description;document.querySelector('#direction-chat').textContent=d.cta;show(document.querySelector('#direction-dialog'));}));
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+  function setMenu(open) {
+    menu.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    nav.classList.toggle('is-open', open);
+  }
+
+  menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') === 'false'));
+  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+  matchMedia('(min-width: 841px)').addEventListener('change', () => setMenu(false));
+
+  function updateMotion() {
+    document.documentElement.classList.toggle('motion-off', paused);
+    control.textContent = paused ? 'Включить анимацию' : 'Пауза анимации';
+    control.setAttribute('aria-pressed', String(paused));
+  }
+
+  const section = document.querySelector('.site-mode .hero');
+  if (!section) return;
+
+  control.hidden = false;
+  control.addEventListener('click', () => {
+    paused = !paused;
+    updateMotion();
+  });
+  preference.addEventListener('change', event => {
+    paused = event.matches;
+    updateMotion();
+  });
+  updateMotion();
+
+  let onScreen = true;
+  new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; }).observe(section);
+
+  document.querySelector('#hero-source').decode().then(() => {
+    const scene = section.querySelector('.water-scene');
+    const picture = scene.querySelector('img');
+    const surface = scene.querySelector('#hero-water');
+    const backup = scene.querySelector('#water-fallback');
+    const compact = matchMedia('(max-width: 680px)');
+    let paint;
+
+    try {
+      paint = window.createWaterSurface(surface, picture, compact);
+      surface.hidden = false;
+    } catch {
+      if (!window.KasanieWater) return;
+      backup.hidden = false;
+      const fallback = window.KasanieWater.create(backup, picture, {
+        duration: 8,
+        strength: compact.matches ? 6 : 3.8,
+        caustics: .12,
+        positionX: () => compact.matches ? .88 : .5
+      });
+      paint = time => fallback.draw(time);
+      fallback.ready.catch(() => { backup.hidden = true; });
+    }
+
+    const touch = { x: .72, y: .84, time: -10 };
+    let time = 0;
+    let previous = 0;
+    let lastFrame = 0;
+    let lastTouch = -1;
+    const refresh = () => paint(time, touch);
+    new ResizeObserver(refresh).observe(scene);
+    refresh();
+
+    function disturb(event) {
+      if (paused || time - lastTouch < .42) return;
+      const box = scene.getBoundingClientRect();
+      const x = (event.clientX - box.left) / box.width;
+      const y = (event.clientY - box.top) / box.height;
+      if (x < .35 || x > 1 || y < 0 || y > 1) return;
+      touch.x = x;
+      touch.y = y;
+      touch.time = time;
+      lastTouch = time;
+    }
+
+    section.addEventListener('pointermove', event => {
+      if (event.pointerType === 'mouse' && (event.movementX || event.movementY)) disturb(event);
+    }, { passive: true });
+    section.addEventListener('pointerdown', event => {
+      if (!event.target.closest('a, button')) disturb(event);
+    }, { passive: true });
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const delta = previous ? Math.min((now - previous) / 1000, .06) : 0;
+      previous = now;
+      if (paused || !onScreen || document.hidden) return;
+      time += delta;
+      if (now - lastFrame < 30) return;
+      lastFrame = now;
+      refresh();
+    }
+
+    requestAnimationFrame(animate);
+  }).catch(() => {
+    // The original photograph remains visible if it cannot be animated.
+    document.querySelector('#hero-water').hidden = true;
+    document.querySelector('#water-fallback').hidden = true;
+  });
 })();

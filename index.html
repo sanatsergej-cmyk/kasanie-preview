@@ -1,24 +1,70 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff8ed"><meta name="robots" content="noindex,nofollow"><title>Касание — плавание для детей и взрослых в Ялте</title><link rel="stylesheet" href="hero.css?v=20261202-2"><script src="assets/gsap.min.js"></script><script src="assets/water-renderer.js?v=20261202-2"></script></head><body class="site-mode"><section class="hero-scene" aria-labelledby="hero-title">
-  <img id="hero-source" class="hero-backdrop" src="assets/hero-water.jpg" alt="Тренер поддерживает малыша в бассейне" fetchpriority="high" width="1672" height="941">
-  <canvas id="hero-water" class="hero-water" aria-hidden="true"></canvas>
-  <header class="header">
-    <a class="wordmark" href="./" aria-label="Касание — на главную"><strong>касание</strong><span>Ялта</span></a>
-    <nav class="main-nav" aria-label="Направления центра"><a href="#center" data-direction="center">Центр</a><a href="#watsu" data-direction="watsu">Ватсу</a><a href="#training" data-direction="training">Обучение</a><a href="#contacts" data-contacts>Контакты</a></nav>
-    <button class="outline-button header-contact" data-contacts>Связаться</button>
-    <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
-  </header>
-  <nav class="mobile-menu" aria-label="Мобильная навигация" hidden><a href="#center" data-direction="center">Центр «Касание»</a><a href="#watsu" data-direction="watsu">Ватсу</a><a href="#training" data-direction="training">Обучение тренеров</a><a href="#contacts" data-contacts>Контакты</a></nav>
-  <div class="hero-copy">
-    <p class="eyebrow">Центр плавания и телесных практик</p>
-    <h1 class="hero-title" id="hero-title"><span>Плавание</span><span>для детей</span><span>и взрослых</span></h1>
-    <p class="hero-description">Занятия для детей, взрослых<br>и будущих мам в Ялте.</p>
-    <div class="hero-actions"><button class="primary-button" data-book>Подобрать занятие<span class="arrow-circle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button><a class="schedule-link" href="https://swimfamily.ru/raspisanie" target="_blank" rel="noopener">Расписание</a></div>
-  </div>
-</section>
-<nav class="direction-index" aria-label="Три направления"><a href="#center" data-direction="center"><span class="index-number">01</span><span>Центр «Касание»</span><i class="index-rule" aria-hidden="true"></i></a><a href="#watsu" data-direction="watsu"><span class="index-number">02</span><span>Ватсу</span><i class="index-rule" aria-hidden="true"></i></a><a href="#training" data-direction="training"><span class="index-number">03</span><span>Обучение тренеров</span><i class="index-rule" aria-hidden="true"></i></a><div class="addresses">Щербака, 1к4<br>Блюхера, 19</div></nav>
-<section class="below" id="center"><h2>Занятия<br>в воде</h2><div class="below-copy"><p>Детское плавание, индивидуальные и групповые занятия. Подберём формат по возрасту, опыту и вашей задаче.</p><p>Для будущих и молодых мам — отдельные программы центра. Ватсу и обучение тренеров представлены самостоятельными направлениями.</p><a class="schedule-link" href="https://swimfamily.ru/price" target="_blank" rel="noopener">Стоимость занятий</a></div><span class="circle-texture" aria-hidden="true"></span></section>
-<footer class="site-footer"><a href="tel:+79881806707">+7 (988) 180-67-07</a><a href="https://t.me/kasanie_yalta" target="_blank" rel="noopener">Telegram центра</a><details class="display-settings"><summary>Настройки отображения</summary><button id="motion-control" class="motion-control" aria-pressed="false">Остановить анимацию</button></details></footer>
-<dialog id="booking" aria-labelledby="booking-title"><button class="close-dialog" aria-label="Закрыть">×</button><h2 id="booking-title">Подберём занятие</h2><p>Выберите направление и удобный филиал. Администратор уточнит формат и свободное время.</p><div class="choice-grid" aria-label="Занятия"><button data-choice="Детское плавание">Детское плавание</button><button data-choice="Плавание для взрослых">Для взрослых</button><button data-choice="Занятия для мам">Для будущих мам</button><button data-choice="Помогите выбрать">Помогите выбрать</button></div><fieldset><legend>Удобный филиал</legend><label><input type="radio" name="branch" value="1" checked>Щербака, 1к4</label><label><input type="radio" name="branch" value="2">Блюхера, 19</label></fieldset><p id="selection" class="selected-summary" aria-live="polite">Помогите выбрать · Щербака, 1к4</p><a id="booking-link" class="primary-button" href="https://t.me/kasanie_yalta1" target="_blank" rel="noopener">Обсудить в Telegram</a></dialog>
-<dialog id="contact-dialog" aria-labelledby="contact-title"><button class="close-dialog" aria-label="Закрыть">×</button><h2 id="contact-title">Свяжитесь с центром</h2><p>Подскажем, какое занятие выбрать, и ответим на вопросы о первом посещении.</p><a class="contact-phone" href="tel:+79881806707">+7 (988) 180-67-07</a><a class="primary-button" href="https://t.me/kasanie_yalta" target="_blank" rel="noopener">Написать в Telegram</a></dialog>
-<dialog id="direction-dialog" class="direction-dialog" aria-labelledby="direction-title"><button class="close-dialog" aria-label="Закрыть">×</button><p class="eyebrow" id="direction-eyebrow">Отдельное направление</p><h2 id="direction-title">Ватсу в Ялте</h2><p id="direction-description">Индивидуальная практика в тёплой воде с поддержкой специалиста.</p><a id="direction-chat" class="primary-button" href="https://t.me/kasanie_yalta" target="_blank" rel="noopener">Узнать о сеансе</a><a class="secondary-link" href="tel:+79881806707">Позвонить в центр</a></dialog>
-<script src="hero.js?v=20261202-2"></script></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f9f3e9">
+  <title>Касание — плавание и телесные практики в Ялте</title>
+  <link rel="stylesheet" href="hero.css?v=3">
+  <script src="hero.js?v=3" defer></script>
+  <script src="assets/water-renderer.js?v=3" defer></script><script src="assets/water-motion.js?v=3" defer></script>
+</head>
+<body id="top" class="site-mode">
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="water-scene">
+      <img id="hero-source" src="assets/hero-water.jpg" alt="Тренер поддерживает малыша в бассейне" width="1672" height="941" fetchpriority="high">
+      <canvas id="hero-water" aria-hidden="true" hidden></canvas>
+      <canvas id="water-fallback" aria-hidden="true" hidden></canvas>
+    </div>
+    <header class="header">
+  <a class="wordmark" href="./" aria-label="Касание — на главную">касание<span></span><small>Ялта</small></a>
+  <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
+  <a href="./#center">Центр</a><a href="watsu.html">Ватсу</a>
+  <a href="training.html">Обучение</a><a href="contacts.html">Контакты</a>
+</nav>
+  <a class="header-bot" href="bot.html">Чат с центром <span class="arrow" aria-hidden="true">↗</span></a>
+  <button class="menu-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Открыть меню"><span></span><span></span></button>
+</header>
+    <div class="hero-copy frame">
+      <p class="eyebrow intro-item">Центр плавания и телесных практик</p>
+      <h1 id="hero-title"><span><b>Плавание</b></span><span><b>для детей</b></span><span><b>и взрослых</b></span></h1>
+      <p class="hero-description intro-item">Занятия в воде для детей, взрослых<br class="desktop-break"> и будущих мам в Ялте.</p>
+      <div class="hero-actions intro-item">
+        <a class="button coral" href="bot.html">Подобрать занятие <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="text-link" href="schedule.html">Расписание</a>
+      </div>
+    </div>
+    <a class="scroll-link" href="#center"><span aria-hidden="true">↓</span> Направления</a>
+  </section>
+  <section class="index-strip" aria-label="Разделы сайта">
+    <div class="frame index-inner">
+      <a href="#center">Центр «Касание» <span class="arrow" aria-hidden="true">↗</span></a>
+      <a href="watsu.html">Ватсу <span class="arrow" aria-hidden="true">↗</span></a>
+      <a href="training.html">Обучение тренеров <span class="arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <section class="directions frame" id="center">
+    <div class="section-heading"><h2>Направления</h2><p>Занятия в воде, сеансы Ватсу<br> и обучение специалистов.</p></div>
+    <div class="direction-grid"><a class="direction center" href="#top">
+      <div class="card-image"><img src="assets/child_pool.jpg" alt="Детское занятие у бассейна" loading="lazy"></div>
+      <div class="card-caption"><div><h3>Центр «Касание»</h3><p>Плавание для детей и взрослых</p></div><span class="arrow" aria-hidden="true">↗</span></div>
+    </a>
+<a class="direction watsu" href="watsu.html">
+      <div class="card-image"><img src="assets/watsu_wide.jpg" alt="Сеанс Ватсу в бассейне" loading="lazy"></div>
+      <div class="card-caption"><div><h3>Ватсу</h3><p>Индивидуальные сеансы в воде</p></div><span class="arrow" aria-hidden="true">↗</span></div>
+    </a>
+<a class="direction training" href="training.html">
+      <div class="card-image"><img src="assets/maria.jpg" alt="Мария Седунина, основатель центра" loading="lazy"></div>
+      <div class="card-caption"><div><h3>Обучение тренеров</h3><p>Программы для специалистов</p></div><span class="arrow" aria-hidden="true">↗</span></div>
+    </a></div>
+  </section>
+</main>
+<footer class="footer frame">
+  <a class="wordmark" href="./">касание<span></span><small>Ялта</small></a>
+  <div class="footer-links"><a href="contacts.html">Контакты</a><a href="bot.html">Чат с центром</a></div>
+  <button type="button" id="motion-control" class="motion-control" aria-pressed="false" hidden>Пауза анимации</button>
+</footer>
+</body>
+</html>
